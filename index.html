@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Pembelajaran Interaktif — Teks Laporan Hasil Observasi (Kelas X)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-light: #14b8a6;
+      --primary-soft: #ccfbf1;
+      --secondary: #f59e0b;
+      --secondary-soft: #fef3c7;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* UTILITIES & TRANSITIONS */
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.35s ease forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.3);
+    }
+    .btn-primary:hover { background: #115e59; }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-secondary:hover { background: #d97706; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-ghost {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: #e2e8f0; }
+    .btn-lg { padding: 15px 30px; font-size: 1.05rem; }
+
+    /* A. HALAMAN PEMBUKA */
+    .hero-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #ccfbf1 0%, #f8fafc 45%, #fef3c7 100%);
+    }
+    .hero-card {
+      max-width: 960px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    .hero-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .hero-materi {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .meta-pill {
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .hero-illustration {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      border: 2px dashed #99f6e4;
+    }
+
+    /* B. HALAMAN IDENTITAS PESERTA DIDIK */
+    .login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+    }
+    .login-card {
+      max-width: 460px;
+      width: 100%;
+      background: var(--surface);
+      padding: 36px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* APP SHELL & C. MENU UTAMA */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 24px;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    .student-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .app-layout {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .nav-sidebar {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: sticky;
+      top: 80px;
+    }
+    .nav-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+      padding: 4px 12px 10px;
+    }
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-item:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+    .nav-item.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .content-area {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      min-height: 540px;
+    }
+    .section-header {
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .info-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    /* D. MATERI TABS */
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .structure-box {
+      border-left: 5px solid var(--primary);
+      background: #f8fafc;
+      padding: 18px 20px;
+      border-radius: 0 14px 14px 0;
+      margin-bottom: 16px;
+    }
+    .structure-box.part { border-left-color: var(--accent); }
+    .structure-box.benefit { border-left-color: var(--purple); }
+    .example-quote {
+      margin-top: 10px;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+
+    /* E. CONTOH TEKS LHO INTERAKTIF */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      align-items: center;
+    }
+    .toggle-tag {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tag-umum { background: var(--primary-soft); color: #0f766e; border-color: #14b8a6; }
+    .tag-bagian { background: var(--accent-soft); color: #1d4ed8; border-color: #3b82f6; }
+    .tag-manfaat { background: var(--purple-soft); color: #6d28d9; border-color: #8b5cf6; }
+    .toggle-tag.inactive { opacity: 0.45; filter: grayscale(0.7); }
+
+    .lho-article {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .lho-article h3 {
+      text-align: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .lho-para {
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 2px solid transparent;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .lho-para .struct-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .hl-umum { background: #f0fdfa; border-color: #14b8a6; }
+    .hl-umum .struct-label { background: #14b8a6; color: #fff; }
+    .hl-bagian { background: #eff6ff; border-color: #3b82f6; }
+    .hl-bagian .struct-label { background: #3b82f6; color: #fff; }
+    .hl-manfaat { background: #f5f3ff; border-color: #8b5cf6; }
+    .hl-manfaat .struct-label { background: #8b5cf6; color: #fff; }
+
+    /* F. AKTIVITAS INTERAKTIF */
+    .activity-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+      background: #fff;
+    }
+    .drag-pool {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .draggable-item {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: grab;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .draggable-item:hover { border-color: var(--primary); background: #f0fdfa; }
+    .draggable-item.selected {
+      border-color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .drop-zones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .drop-zone {
+      min-height: 130px;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .drop-zone.drag-over {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .drop-zone h4 {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .feedback-ok { background: var(--success-soft); color: #166534; border: 1px solid #86efac; }
+    .feedback-err { background: var(--danger-soft); color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* G. KUIS / EVALUASI */
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .quiz-type-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--secondary-soft);
+      color: #b45309;
+      margin-bottom: 10px;
+    }
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532d;
+      font-weight: 700;
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+    .option-btn:disabled { cursor: default; }
+
+    /* H. HASIL BELAJAR */
+    .score-hero {
+      text-align: center;
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+      color: #fff;
+      padding: 32px 24px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 4px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .score-number {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .status-banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-card { grid-template-columns: 1fr; padding: 28px; }
+      .hero-materi { font-size: 1.75rem; }
+      .app-layout { grid-template-columns: 1fr; }
+      .nav-sidebar { position: static; }
+      .nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 6px; }
+      .nav-item { white-space: nowrap; width: auto; }
+      .grid-2, .grid-3, .drop-zones { grid-template-columns: 1fr; }
+      .content-area { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       A. HALAMAN PEMBUKA
+       ========================================================= -->
+  <section id="screen-landing" class="hero-screen">
+    <div class="hero-card fade-in">
+      <div>
+        <span class="badge">Kurikulum Merdeka • Fase E</span>
+        <div class="hero-title">Media Pembelajaran Interaktif Bahasa Indonesia</div>
+        <h1 class="hero-materi">Teks Laporan Hasil Observasi (LHO)</h1>
+        <p class="hero-desc">
+          Jelajahi cara mengamati objek secara objektif, pahami struktur teks LHO, uji pemahamanmu lewat permainan interaktif, dan ukur kemampuanmu secara mandiri.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-pill">🎓 Sasaran: Kelas X SMA/MA</span>
+          <span class="meta-pill">⏱️ Estimasi: 45–60 Menit</span>
+          <span class="meta-pill">📱 Responsif HP & Laptop</span>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="goToLogin()">
+          MULAI BELAJAR 🚀
+        </button>
+      </div>
+
+      <div class="hero-illustration">
+        <!-- Ilustrasi SVG Kegiatan Observasi -->
+        <svg viewBox="0 0 320 260" width="100%" height="230" aria-label="Ilustrasi kegiatan observasi alam dan lingkungan sekolah">
+          <rect x="20" y="25" width="280" height="210" rx="20" fill="#ffffff" stroke="#99f6e4" stroke-width="3"/>
+          <!-- Daun / Objek Observasi -->
+          <path d="M95 165 C60 120, 80 65, 135 65 C155 105, 135 155, 95 165 Z" fill="#10b981"/>
+          <path d="M95 165 L125 90" stroke="#065f46" stroke-width="3" stroke-linecap="round"/>
+          <path d="M108 135 L128 122 M115 114 L98 102" stroke="#065f46" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Buku Catatan -->
+          <rect x="155" y="120" width="105" height="80" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+          <line x1="170" y1="142" x2="242" y2="142" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <line x1="170" y1="158" x2="232" y2="158" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <line x1="170" y1="174" x2="215" y2="174" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+          <!-- Kaca Pembesar -->
+          <circle cx="145" cy="110" r="36" fill="rgba(219, 234, 254, 0.55)" stroke="#2563eb" stroke-width="6"/>
+          <line x1="172" y1="136" x2="202" y2="166" stroke="#1e40af" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+        <p style="font-size: 0.86rem; font-weight: 700; color: var(--primary); margin-top: 8px;">
+          Amati • Klasifikasi • Deskripsikan Secara Objektif
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       B. HALAMAN IDENTITAS PESERTA DIDIK
+       ========================================================= -->
+  <section id="screen-login" class="login-screen hidden">
+    <div class="login-card fade-in">
+      <span class="badge">Identitas Peserta Didik</span>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;">Isi Data Diri Sebelum Masuk</h2>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 22px;">
+        Data ini digunakan untuk mencatat hasil belajarmu secara otomatis ke rekap nilai guru.
+      </p>
+
+      <form id="identity-form" onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="student-name">Nama Lengkap *</label>
+          <input type="text" id="student-name" class="form-control" placeholder="Contoh: Raka Pratama Wijaya" required />
+          <div id="err-name" class="error-msg hidden">Nama lengkap wajib diisi (minimal 3 karakter).</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="student-class">Kelas *</label>
+          <input type="text" id="student-class" class="form-control" placeholder="Contoh: X Merdeka 1 / X IPA 2" required />
+          <div id="err-class" class="error-msg hidden">Kelas wajib diisi.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="student-absen">Nomor Absen *</label>
+          <input type="number" id="student-absen" class="form-control" min="1" max="60" placeholder="Contoh: 14" required />
+          <div id="err-absen" class="error-msg hidden">Masukkan nomor absen yang valid (1–60).</div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 24px;">
+          <button type="button" class="btn btn-ghost" onclick="backToLanding()">Kembali</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1;">MASUK KE MEDIA →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       C. HALAMAN UTAMA (NAVIGASI + KONTEN)
+       ========================================================= -->
+  <div id="screen-app" class="hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span>📘</span>
+          <span>Bahasa Indonesia Kelas X — Teks LHO</span>
+        </div>
+        <div class="student-chip">
+          <span id="display-student">👤 Siswa</span>
+          <button class="btn btn-ghost" style="padding: 4px 10px; font-size: 0.78rem;" onclick="editIdentity()">Ubah Data</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <!-- MENU NAVIGASI INTERAKTIF -->
+      <aside class="nav-sidebar">
+        <div class="nav-title">Menu Utama</div>
+        <nav class="nav-list" id="main-nav">
+          <button class="nav-item active" data-target="sec-petunjuk" onclick="navigate('sec-petunjuk')">
+            <span>🧭</span> 1. Petunjuk Penggunaan
+          </button>
+          <button class="nav-item" data-target="sec-capaian" onclick="navigate('sec-capaian')">
+            <span>🎯</span> 2. Capaian & Tujuan
+          </button>
+          <button class="nav-item" data-target="sec-materi" onclick="navigate('sec-materi')">
+            <span>📖</span> 3. Materi Pembelajaran
+          </button>
+          <button class="nav-item" data-target="sec-contoh" onclick="navigate('sec-contoh')">
+            <span>🔍</span> 4. Contoh Teks LHO
+          </button>
+          <button class="nav-item" data-target="sec-aktivitas" onclick="navigate('sec-aktivitas')">
+            <span>🧩</span> 5. Aktivitas Interaktif
+          </button>
+          <button class="nav-item" data-target="sec-kuis" onclick="navigate('sec-kuis')">
+            <span>📝</span> 6. Kuis / Evaluasi
+          </button>
+          <button class="nav-item" data-target="sec-hasil" onclick="navigate('sec-hasil')">
+            <span>🏆</span> 7. Hasil Belajar
+          </button>
+        </nav>
+      </aside>
+
+      <!-- AREA KONTEN -->
+      <main class="content-area">
+
+        <!-- 1. PETUNJUK PENGGUNAAN -->
+        <section id="sec-petunjuk" class="content-section fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">1. Petunjuk Penggunaan Media</h2>
+              <p class="section-subtitle">Ikuti alur belajar berikut agar hasil belajarmu maksimal.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-card">
+              <h3>Langkah 1: Pahami Target Belajar</h3>
+              <p>Buka menu <strong>Capaian & Tujuan</strong> untuk mengetahui kompetensi yang harus kamu kuasai pada bab Teks Laporan Hasil Observasi.</p>
+            </div>
+            <div class="info-card">
+              <h3>Langkah 2: Pelajari Materi Inti</h3>
+              <p>Baca ringkasan interaktif di menu <strong>Materi Pembelajaran</strong>. Kamu juga dapat membuka bahan ajar lengkap dari guru melalui tautan Google Docs.</p>
+            </div>
+            <div class="info-card">
+              <h3>Langkah 3: Bedah Contoh Teks</h3>
+              <p>Gunakan fitur penanda warna di menu <strong>Contoh Teks LHO</strong> untuk melihat langsung letak pernyataan umum, deskripsi bagian, dan deskripsi manfaat.</p>
+            </div>
+            <div class="info-card">
+              <h3>Langkah 4: Latihan & Evaluasi</h3>
+              <p>Kerjakan game klasifikasi di <strong>Aktivitas Interaktif</strong>, lalu selesaikan 10 soal di <strong>Kuis / Evaluasi</strong>. Nilaimu akan otomatis dikirim ke guru.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: right;">
+            <button class="btn btn-primary" onclick="navigate('sec-capaian')">Lanjut ke Capaian & Tujuan →</button>
+          </div>
+        </section>
+
+        <!-- 2. CAPAIAN DAN TUJUAN PEMBELAJARAN -->
+        <section id="sec-capaian" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">2. Capaian & Tujuan Pembelajaran</h2>
+              <p class="section-subtitle">Acuan kompetensi Kurikulum Merdeka Bahasa Indonesia Fase E (Kelas X).</p>
+            </div>
+          </div>
+
+          <div class="info-card" style="background: var(--primary-soft); border-color: #5eead4; margin-bottom: 22px;">
+            <h3 style="color: #0f766e;">📌 Capaian Pembelajaran</h3>
+            <p style="font-weight: 700; font-size: 1.05rem; color: #134e4a;">
+              "Peserta didik memahami apa itu teks Laporan Hasil Observasi (LHO) dan struktur teks LHO."
+            </p>
+          </div>
+
+          <h3 style="margin-bottom: 12px; font-size: 1.1rem;">🎯 Tujuan Pembelajaran</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="info-card"><strong>1.</strong> Peserta didik mampu menjelaskan pengertian teks Laporan Hasil Observasi dengan bahasa sendiri.</div>
+            <div class="info-card"><strong>2.</strong> Peserta didik mampu mengidentifikasi tujuan dan karakteristik (ciri-ciri) teks LHO.</div>
+            <div class="info-card"><strong>3.</strong> Peserta didik mampu menyebutkan dan menjelaskan bagian-bagian struktur teks LHO.</div>
+            <div class="info-card"><strong>4.</strong> Peserta didik mampu membedakan bagian struktur teks LHO dalam sebuah contoh teks nyata.</div>
+            <div class="info-card"><strong>5.</strong> Peserta didik mampu mengerjakan evaluasi untuk mengukur pemahaman terhadap materi secara mandiri.</div>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; justify-content: space-between;">
+            <button class="btn btn-ghost" onclick="navigate('sec-petunjuk')">← Sebelumnya</button>
+            <button class="btn btn-primary" onclick="navigate('sec-materi')">Lanjut ke Materi →</button>
+          </div>
+        </section>
+
+        <!-- 3. MATERI PEMBELAJARAN -->
+        <section id="sec-materi" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">3. Materi Pembelajaran Teks LHO</h2>
+              <p class="section-subtitle">Pilih tab di bawah ini untuk mempelajari setiap submateri.</p>
+            </div>
+            <!-- TOMBOL INTEGRASI GOOGLE DOCS -->
+            <a id="btn-google-docs" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" onclick="checkDocsLink(event)">
+              📄 Baca Materi Lengkap (Google Docs)
+            </a>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="switchMateriTab('tab-pengertian', this)">Pengertian</button>
+            <button class="tab-btn" onclick="switchMateriTab('tab-tujuan', this)">Tujuan Teks LHO</button>
+            <button class="tab-btn" onclick="switchMateriTab('tab-ciri', this)">Ciri-Ciri Teks LHO</button>
+            <button class="tab-btn" onclick="switchMateriTab('tab-struktur', this)">Struktur & Contoh</button>
+          </div>
+
+          <!-- Tab 1: Pengertian -->
+          <div id="tab-pengertian" class="materi-pane">
+            <div class="info-card">
+              <h3>Apa itu Teks Laporan Hasil Observasi (LHO)?</h3>
+              <p style="margin-bottom: 12px;">
+                <strong>Teks Laporan Hasil Observasi (LHO)</strong> adalah teks yang berisi penjabaran umum atau melaporkan sesuatu berupa hasil dari pengamatan (observasi) secara langsung terhadap suatu objek, fenomena, tumbuhan, hewan, maupun lingkungan sekitar.
+              </p>
+              <p>
+                Teks ini juga sering disebut <strong>teks klasifikasi</strong> karena memuat pengelompokan objek berdasarkan kriteria tertentu (misalnya jenis, bentuk, habitat, atau bagian-bagiannya) sesuai fakta yang ditemukan di lapangan.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2: Tujuan -->
+          <div id="tab-tujuan" class="materi-pane hidden">
+            <div class="info-card">
+              <h3>Tujuan Teks Laporan Hasil Observasi</h3>
+              <ul style="padding-left: 20px; display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+                <li><strong>Menyampaikan informasi faktual:</strong> Memberikan gambaran yang jelas dan akurat tentang objek yang diamati kepada pembaca.</li>
+                <li><strong>Mengklasifikasikan objek secara sistematis:</strong> Mengelompokkan objek dari gambaran umum hingga rincian bagian-bagiannya.</li>
+                <li><strong>Sebagai dasar pengambilan keputusan atau pemecahan masalah:</strong> Hasil pengamatan dapat dipakai sebagai rujukan ilmiah maupun kebijakan.</li>
+                <li><strong>Mendokumentasikan hasil pengamatan:</strong> Mencatat fakta lapangan agar dapat dipelajari kembali di masa mendatang.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 3: Ciri-ciri -->
+          <div id="tab-ciri" class="materi-pane hidden">
+            <div class="grid-2">
+              <div class="info-card">
+                <h3>1. Bersifat Objektif</h3>
+                <p>Disusun berdasarkan keadaan objek yang sebenarnya tanpa dipengaruhi pendapat pribadi (opini) penulis.</p>
+              </div>
+              <div class="info-card">
+                <h3>2. Berdasarkan Fakta</h3>
+                <p>Setiap informasi dapat dibuktikan kebenarannya melalui hasil pengamatan langsung atau data ilmiah.</p>
+              </div>
+              <div class="info-card">
+                <h3>3. Ditulis Secara Lengkap & Sistematis</h3>
+                <p>Disajikan secara runtut mulai dari definisi umum hingga rincian bagian agar mudah dipahami.</p>
+              </div>
+              <div class="info-card">
+                <h3>4. Menggunakan Bahasa Baku & Ilmiah</h3>
+                <p>Memakai kaidah bahasa Indonesia yang baik dan benar serta istilah keilmuan yang relevan dengan objek.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Struktur -->
+          <div id="tab-struktur" class="materi-pane hidden">
+            <div class="structure-box">
+              <h3>1. Pernyataan Umum atau Klasifikasi</h3>
+              <p>Berisi pembuka atau informasi pengantar mengenai hal yang akan disampaikan. Bagian ini memuat definisi umum, nama ilmiah, kelas, atau pengelompokan besar objek yang diamati.</p>
+              <div class="example-quote">
+                <strong>Contoh konkret:</strong><br/>
+                "Lidah buaya (<em>Aloe vera</em>) merupakan salah satu spesies tumbuhan sukulen dari famili Asphodelaceae yang banyak tumbuh di daerah beriklim tropis serta sering dibudidayakan di pekarangan sekolah."
+              </div>
+            </div>
+
+            <div class="structure-box part">
+              <h3 style="color: var(--accent);">2. Deskripsi Bagian</h3>
+              <p>Berisi uraian rinci mengenai bagian-bagian objek yang diamati, seperti ciri fisik (warna, ukuran, bentuk), bagian tubuh/tumbuhan, perilaku, atau habitatnya berdasarkan hasil pengamatan.</p>
+              <div class="example-quote">
+                <strong>Contoh konkret:</strong><br/>
+                "Tanaman ini memiliki daun tebal berdaging dengan warna hijau keabu-abuan dan tepi daun bergerigi kecil. Di dalam daunnya terdapat jaringan gel bening yang bertekstur licin serta kaya akan cairan."
+              </div>
+            </div>
+
+            <div class="structure-box benefit">
+              <h3 style="color: var(--purple);">3. Deskripsi Manfaat (Simpulan)</h3>
+              <p>Menjelaskan kegunaan, fungsi, atau manfaat dari objek yang diamati bagi manusia maupun lingkungan (dicantumkan apabila objek memiliki manfaat yang relevan).</p>
+              <div class="example-quote">
+                <strong>Contoh konkret:</strong><br/>
+                "Gel lidah buaya bermanfaat untuk meredakan luka bakar ringan, menjaga kelembapan kulit, serta digunakan sebagai bahan baku minuman kesehatan dan penghijauan taman sekolah."
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; justify-content: space-between;">
+            <button class="btn btn-ghost" onclick="navigate('sec-capaian')">← Sebelumnya</button>
+            <button class="btn btn-primary" onclick="navigate('sec-contoh')">Lihat Contoh Teks LHO →</button>
+          </div>
+        </section>
+
+        <!-- 4. CONTOH TEKS LHO INTERAKTIF -->
+        <section id="sec-contoh" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">4. Contoh Teks LHO Interaktif</h2>
+              <p class="section-subtitle">Klik tombol struktur di bawah untuk menandai atau menyembunyikan warna bagian teks.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" onclick="selectExampleText(0, this)">Contoh 1: Pohon Ketapang Kencana</button>
+            <button class="tab-btn" onclick="selectExampleText(1, this)">Contoh 2: Kucing Kampung di Sekolah</button>
+            <button class="tab-btn" onclick="selectExampleText(2, this)">Contoh 3: Perpustakaan Sekolah</button>
+          </div>
+
+          <div class="legend-bar">
+            <span style="font-size: 0.85rem; font-weight: 700;">Penanda Struktur:</span>
+            <button id="btn-hl-umum" class="toggle-tag tag-umum" onclick="toggleHighlight('umum')">✓ Pernyataan Umum</button>
+            <button id="btn-hl-bagian" class="toggle-tag tag-bagian" onclick="toggleHighlight('bagian')">✓ Deskripsi Bagian</button>
+            <button id="btn-hl-manfaat" class="toggle-tag tag-manfaat" onclick="toggleHighlight('manfaat')">✓ Deskripsi Manfaat</button>
+          </div>
+
+          <div id="example-container" class="lho-article"></div>
+
+          <div style="margin-top: 24px; display: flex; justify-content: space-between;">
+            <button class="btn btn-ghost" onclick="navigate('sec-materi')">← Sebelumnya</button>
+            <button class="btn btn-primary" onclick="navigate('sec-aktivitas')">Coba Aktivitas Interaktif →</button>
+          </div>
+        </section>
+
+        <!-- 5. AKTIVITAS INTERAKTIF -->
+        <section id="sec-aktivitas" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">5. Aktivitas Belajar Interaktif</h2>
+              <p class="section-subtitle">Latih pemahamanmu dengan 3 tantangan interaktif sebelum mengerjakan kuis akhir.</p>
+            </div>
+          </div>
+
+          <!-- Aktivitas 1: Mencocokkan Pengertian dengan Struktur -->
+          <div class="activity-card">
+            <span class="badge">Aktivitas 1 • Mencocokkan Konsep</span>
+            <h3 style="margin-bottom: 12px;">Cocokkan Pengertian dengan Nama Struktur Teks LHO</h3>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="info-card">
+                <p style="margin-bottom: 8px;"><strong>A.</strong> Berisi gambaran umum, definisi, atau klasifikasi awal mengenai objek yang diamati.</p>
+                <select id="match-1" class="form-control" style="max-width: 320px;">
+                  <option value="">-- Pilih Struktur --</option>
+                  <option value="umum">Pernyataan Umum / Klasifikasi</option>
+                  <option value="bagian">Deskripsi Bagian</option>
+                  <option value="manfaat">Deskripsi Manfaat</option>
+                </select>
+              </div>
+              <div class="info-card">
+                <p style="margin-bottom: 8px;"><strong>B.</strong> Menjabarkan fungsi, kegunaan, atau nilai positif objek bagi kehidupan.</p>
+                <select id="match-2" class="form-control" style="max-width: 320px;">
+                  <option value="">-- Pilih Struktur --</option>
+                  <option value="umum">Pernyataan Umum / Klasifikasi</option>
+                  <option value="bagian">Deskripsi Bagian</option>
+                  <option value="manfaat">Deskripsi Manfaat</option>
+                </select>
+              </div>
+              <div class="info-card">
+                <p style="margin-bottom: 8px;"><strong>C.</strong> Memerinci ciri fisik, ukuran, warna, maupun unsur-unsur pembentuk objek secara detail.</p>
+                <select id="match-3" class="form-control" style="max-width: 320px;">
+                  <option value="">-- Pilih Struktur --</option>
+                  <option value="umum">Pernyataan Umum / Klasifikasi</option>
+                  <option value="bagian">Deskripsi Bagian</option>
+                  <option value="manfaat">Deskripsi Manfaat</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 14px;" onclick="checkActivity1()">Periksa Jawaban Aktivitas 1</button>
+            <div id="fb-act-1" class="feedback-box hidden"></div>
+          </div>
+
+          <!-- Aktivitas 2: Drag and Drop Mengelompokkan Paragraf -->
+          <div class="activity-card">
+            <span class="badge" style="background: var(--secondary-soft); color: #b45309;">Aktivitas 2 • Drag & Drop (atau Klik Pindah)</span>
+            <h3 style="margin-bottom: 6px;">Kelompokkan Paragraf ke Kotak Struktur yang Tepat</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+              Seret (drag) potongan paragraf tentang <strong>Lebah Madu</strong> ke kotak struktur yang sesuai. <em>(Pengguna HP: klik paragraf lalu klik kotak tujuan).</em>
+            </p>
+
+            <div id="drag-pool" class="drag-pool">
+              <div class="draggable-item" draggable="true" data-id="p1" data-answer="bagian" onclick="selectCardMobile(this)">
+                "Tubuh lebah madu terbagi menjadi tiga bagian utama, yaitu kepala, dada (toraks), dan perut (abdomen), serta dilengkapi dua pasang sayap transparan dan sengat di ujung perutnya."
+              </div>
+              <div class="draggable-item" draggable="true" data-id="p2" data-answer="manfaat" onclick="selectCardMobile(this)">
+                "Lebah madu berperan penting membantu penyerbukan tanaman berbunga di kebun serta menghasilkan madu, propolis, dan lilin lebah yang bermanfaat bagi kesehatan manusia."
+              </div>
+              <div class="draggable-item" draggable="true" data-id="p3" data-answer="umum" onclick="selectCardMobile(this)">
+                "Lebah madu (<em>Apis</em>) adalah serangga sosial penghasil madu yang hidup secara berkoloni dan termasuk ke dalam ordo Hymenoptera."
+              </div>
+            </div>
+
+            <div class="drop-zones">
+              <div class="drop-zone" data-zone="umum" ondragover="allowDrop(event)" ondrop="dropItem(event, 'umum')" onclick="dropMobile('umum')">
+                <h4>1. Pernyataan Umum</h4>
+                <div class="zone-items" id="zone-umum"></div>
+              </div>
+              <div class="drop-zone" data-zone="bagian" ondragover="allowDrop(event)" ondrop="dropItem(event, 'bagian')" onclick="dropMobile('bagian')">
+                <h4>2. Deskripsi Bagian</h4>
+                <div class="zone-items" id="zone-bagian"></div>
+              </div>
+              <div class="drop-zone" data-zone="manfaat" ondragover="allowDrop(event)" ondrop="dropItem(event, 'manfaat')" onclick="dropMobile('manfaat')">
+                <h4>3. Deskripsi Manfaat</h4>
+                <div class="zone-items" id="zone-manfaat"></div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="checkActivity2()">Periksa Pengelompokan</button>
+              <button class="btn btn-ghost" onclick="resetActivity2()">Ulangi Susunan</button>
+            </div>
+            <div id="fb-act-2" class="feedback-box hidden"></div>
+          </div>
+
+          <!-- Aktivitas 3: Menentukan Bagian Struktur dari Kutipan -->
+          <div class="activity-card">
+            <span class="badge" style="background: var(--accent-soft); color: var(--accent);">Aktivitas 3 • Analisis Kutipan</span>
+            <h3 style="margin-bottom: 10px;">Tentukan Struktur dari Kutipan Teks Berikut</h3>
+            <div class="example-quote" style="margin-bottom: 14px; font-style: italic;">
+              "Kantin sehat sekolah memiliki luas sekitar 6 x 8 meter dengan dinding bercat hijau muda. Di dalamnya terdapat enam meja panjang kayu, tempat cuci tangan berair mengalir, serta etalase kaca tertutup untuk menjaga kebersihan makanan."
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button class="btn btn-outline" onclick="checkActivity3('umum')">Pernyataan Umum</button>
+              <button class="btn btn-outline" onclick="checkActivity3('bagian')">Deskripsi Bagian</button>
+              <button class="btn btn-outline" onclick="checkActivity3('manfaat')">Deskripsi Manfaat</button>
+            </div>
+            <div id="fb-act-3" class="feedback-box hidden"></div>
+          </div>
+
+          <div style="margin-top: 24px; display: flex; justify-content: space-between;">
+            <button class="btn btn-ghost" onclick="navigate('sec-contoh')">← Sebelumnya</button>
+            <button class="btn btn-primary" onclick="navigate('sec-kuis')">Mulai Kuis Evaluasi →</button>
+          </div>
+        </section>
+
+        <!-- 6. KUIS ATAU EVALUASI (10 SOAL) -->
+        <section id="sec-kuis" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">6. Kuis Evaluasi Pemahaman</h2>
+              <p class="section-subtitle">Jawab 10 soal berikut. Nilai akan dihitung otomatis dan tersimpan ke Google Spreadsheet.</p>
+            </div>
+          </div>
+
+          <div id="quiz-box">
+            <div class="quiz-progress">
+              <span id="quiz-counter">Soal 1 dari 10</span>
+              <span id="quiz-score-live">Skor Sementara: 0</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="quiz-bar" class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+
+            <div class="info-card" style="background: #fff;">
+              <span id="quiz-type" class="quiz-type-badge">Pilihan Ganda</span>
+              <div id="quiz-question" class="question-text">Memuat soal...</div>
+              <div id="quiz-options" class="options-list"></div>
+              <div id="quiz-feedback" class="feedback-box hidden"></div>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; justify-content: flex-end;">
+              <button id="btn-next-question" class="btn btn-primary hidden" onclick="nextQuestion()">Soal Berikutnya →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. HALAMAN HASIL BELAJAR -->
+        <section id="sec-hasil" class="content-section hidden fade-in">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">7. Hasil Belajar Peserta Didik</h2>
+              <p class="section-subtitle">Rekapitulasi pencapaian evaluasi Teks Laporan Hasil Observasi.</p>
+            </div>
+          </div>
+
+          <div id="no-result-state" class="info-card" style="text-align: center; padding: 40px 20px;">
+            <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 10px;">Kamu belum menyelesaikan Kuis Evaluasi.</p>
+            <p style="color: var(--text-muted); margin-bottom: 18px;">Kerjakan 10 soal evaluasi terlebih dahulu untuk melihat skor akhir dan predikat belajarmu.</p>
+            <button class="btn btn-primary" onclick="navigate('sec-kuis')">Kerjakan Kuis Sekarang</button>
+          </div>
+
+          <div id="result-content" class="hidden">
+            <!-- Status Sinkronisasi Google Spreadsheet -->
+            <div id="sync-status" class="status-banner" style="background: #f1f5f9;">
+              <span id="sync-text">⏳ Menyiapkan pengiriman data ke Google Spreadsheet...</span>
+              <button id="btn-retry-sync" class="btn btn-outline hidden" style="padding: 6px 12px; font-size: 0.82rem;" onclick="sendScoreToSpreadsheet()">Kirim Ulang Data</button>
+            </div>
+
+            <div class="score-hero">
+              <div class="score-circle">
+                <span class="score-number" id="res-score">0</span>
+                <span style="font-size: 0.78rem; opacity: 0.9;">SKOR AKHIR</span>
+              </div>
+              <h3 id="res-predicate" style="font-size: 1.4rem; margin-bottom: 4px;">Predikat</h3>
+              <p id="res-student-summary" style="opacity: 0.92; font-size: 0.95rem;">Nama • Kelas • Absen</p>
+            </div>
+
+            <div class="grid-3" style="margin-bottom: 20px;">
+              <div class="info-card" style="text-align: center;">
+                <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">IDENTITAS</div>
+                <div id="res-identity-box" style="font-weight: 700; margin-top: 6px; font-size: 0.95rem;">-</div>
+              </div>
+              <div class="info-card" style="text-align: center; background: var(--success-soft); border-color: #86efac;">
+                <div style="font-size: 0.85rem; color: #166534; font-weight: 700;">JAWABAN BENAR</div>
+                <div id="res-correct" style="font-size: 1.6rem; font-weight: 800; color: #15803d; margin-top: 4px;">0</div>
+              </div>
+              <div class="info-card" style="text-align: center; background: var(--danger-soft); border-color: #fca5a5;">
+                <div style="font-size: 0.85rem; color: #991b1b; font-weight: 700;">JAWABAN SALAH</div>
+                <div id="res-wrong" style="font-size: 1.6rem; font-weight: 800; color: #b91c1c; margin-top: 4px;">0</div>
+              </div>
+            </div>
+
+            <div class="info-card" style="margin-bottom: 22px;">
+              <h3>💡 Umpan Balik & Rekomendasi Belajar</h3>
+              <p id="res-recommendation" style="margin-top: 6px;">-</p>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <button class="btn btn-secondary" onclick="restartQuiz()">🔄 Ulangi Kuis Evaluasi</button>
+              <button class="btn btn-outline" onclick="navigate('sec-materi')">📖 Pelajari Ulang Materi</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       KONFIGURASI GURU (GANTI TAUTAN DI BAGIAN INI)
+       ========================================================================= */
+    const CONFIG = {
+      // 1. Ganti dengan link Google Docs materi Anda (pastikan akses: Siapa saja yang memiliki link dapat melihat)
+      GOOGLE_DOCS_URL: "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit?usp=sharing",
+
+      // 2. Ganti dengan URL Web App hasil deploy Google Apps Script Anda
+      APPS_SCRIPT_WEB_APP_URL: "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID_ANDA/exec"
+    };
+
+    /* =========================================================================
+       DATA CONTOH TEKS LHO (MINIMAL 2 OBJEK DEKAT DENGAN PESERTA DIDIK)
+       ========================================================================= */
+    const EXAMPLE_TEXTS = [
+      {
+        title: "Pohon Ketapang Kencana di Halaman Sekolah",
+        paragraphs: [
+          {
+            type: "umum",
+            label: "Pernyataan Umum / Klasifikasi",
+            text: "Ketapang kencana (Terminalia mantaly) merupakan salah satu jenis tumbuhan peneduh yang banyak ditanam di halaman sekolah, taman kota, dan tepi jalan. Tumbuhan ini berasal dari Madagaskar dan termasuk ke dalam famili Combretaceae."
+          },
+          {
+            type: "bagian",
+            label: "Deskripsi Bagian",
+            text: "Pohon ketapang kencana memiliki batang tegak berwarna cokelat keabu-abuan dengan percabangan yang tumbuh mendatar dan bertingkat menyerupai payung. Daunnya berukuran kecil, berbentuk bulat telur terbalik, berwarna hijau cerah, dan tersusun rapat pada ranting. Saat musim kemarau, sebagian daunnya akan menggugurkan diri untuk mengurangi penguapan."
+          },
+          {
+            type: "manfaat",
+            label: "Deskripsi Manfaat",
+            text: "Di lingkungan sekolah, pohon ketapang kencana sangat bermanfaat sebagai peneduh alami karena tajuknya yang rimbun mampu menahan terik matahari. Selain memperindah tampilan taman sekolah, pohon ini juga membantu menyerap polusi udara dan menghasilkan oksigen."
+          }
+        ]
+      },
+      {
+        title: "Kucing Kampung (Felis silvestris catus) di Lingkungan Sekolah",
+        paragraphs: [
+          {
+            type: "umum",
+            label: "Pernyataan Umum / Klasifikasi",
+            text: "Kucing kampung atau kucing domestik (Felis silvestris catus) adalah mamalia karnivora berukuran kecil yang sering dijumpai berkeliaran di sekitar kantin dan taman sekolah. Hewan ini termasuk dalam famili Felidae dan telah hidup berdampingan dengan manusia sejak ribuan tahun lalu."
+          },
+          {
+            type: "bagian",
+            label: "Deskripsi Bagian",
+            text: "Kucing yang sering terlihat di sekolah umumnya memiliki rambut pendek dengan corak warna beragam, seperti belang tiga (calico), oranye, hitam, atau putih. Hewan ini memiliki sepasang telinga runcing yang peka terhadap suara, kumis panjang sebagai alat navigasi, serta cakar tajam yang dapat ditarik masuk ke dalam bantalan kakinya."
+          },
+          {
+            type: "manfaat",
+            label: "Deskripsi Manfaat",
+            text: "Keberadaan kucing di lingkungan sekitar membantu mengendalikan populasi hama tikus secara alami. Bagi warga sekolah, interaksi dengan kucing yang bersih dan sehat juga dapat memberikan efek relaksasi serta menumbuhkan rasa kepedulian terhadap makhluk hidup."
+          }
+        ]
+      },
+      {
+        title: "Perpustakaan SMA Negeri",
+        paragraphs: [
+          {
+            type: "umum",
+            label: "Pernyataan Umum / Klasifikasi",
+            text: "Perpustakaan sekolah adalah fasilitas penunjang pendidikan yang berfungsi sebagai pusat sumber belajar dan literasi bagi seluruh warga sekolah. Ruangan ini dikelola secara sistematis berdasarkan standar klasifikasi buku perpustakaan."
+          },
+          {
+            type: "bagian",
+            label: "Deskripsi Bagian",
+            text: "Perpustakaan sekolah terletak di lantai satu gedung utama dengan luas ruangan sekitar 12 x 10 meter. Di dalamnya terdapat delapan rak buku besi yang memuat buku pelajaran, karya fiksi, ensiklopedia, dan majalah remaja. Selain itu, tersedia area baca berkarpet, meja diskusi kayu, pendingin ruangan, serta dua unit komputer katalog digital."
+          },
+          {
+            type: "manfaat",
+            label: "Deskripsi Manfaat",
+            text: "Perpustakaan bermanfaat untuk memperluas wawasan peserta didik, menyediakan referensi pengerjaan tugas sekolah, serta menjadi ruang nyaman untuk menumbuhkan budaya gemar membaca."
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       DATA 10 SOAL KUIS EVALUASI (PILIHAN GANDA, BENAR/SALAH, IDENTIFIKASI)
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        type: "Pilihan Ganda",
+        question: "Apa yang dimaksud dengan teks Laporan Hasil Observasi (LHO)?",
+        options: [
+          "Teks yang berisi cerita rekaan penulis berdasarkan pengalaman pribadi.",
+          "Teks yang menjabarkan informasi umum mengenai sesuatu berdasarkan fakta hasil pengamatan langsung.",
+          "Teks yang bertujuan membujuk pembaca agar membeli suatu produk.",
+          "Teks yang berisi langkah-langkah membuat sesuatu secara berurutan."
+        ],
+        answer: 1,
+        explanation: "Teks LHO melaporkan fakta yang diperoleh dari kegiatan pengamatan (observasi) secara objektif."
+      },
+      {
+        type: "Pilihan Ganda",
+        question: "Berikut ini yang BUKAN merupakan ciri-ciri teks Laporan Hasil Observasi adalah...",
+        options: [
+          "Disusun berdasarkan fakta lapangan.",
+          "Bersifat objektif dan apa adanya.",
+          "Memuat opini subjektif dan imajinasi penulis.",
+          "Ditulis secara sistematis dan lengkap."
+        ],
+        answer: 2,
+        explanation: "Teks LHO wajib bersifat objektif sehingga tidak boleh dicampur dengan opini subjektif atau imajinasi."
+      },
+      {
+        type: "Benar atau Salah",
+        question: "Pernyataan: 'Teks Laporan Hasil Observasi sering disebut juga sebagai teks klasifikasi karena mengelompokkan objek berdasarkan kriteria tertentu.'",
+        options: ["Benar", "Salah"],
+        answer: 0,
+        explanation: "Benar! Teks LHO mengklasifikasikan objek secara umum lalu memerinci bagian-bagiannya."
+      },
+      {
+        type: "Pilihan Ganda",
+        question: "Urutan struktur teks Laporan Hasil Observasi yang tepat adalah...",
+        options: [
+          "Deskripsi bagian → Pernyataan umum → Deskripsi manfaat",
+          "Pernyataan umum → Deskripsi manfaat → Deskripsi bagian",
+          "Pernyataan umum → Deskripsi bagian → Deskripsi manfaat",
+          "Orientasi → Komplikasi → Resolusi"
+        ],
+        answer: 2,
+        explanation: "Struktur teks LHO dimulai dari Pernyataan Umum/Klasifikasi, dilanjutkan Deskripsi Bagian, dan ditutup Deskripsi Manfaat."
+      },
+      {
+        type: "Identifikasi Struktur Teks",
+        question: "Bacalah kutipan berikut: 'Wayang adalah seni pertunjukan yang telah ditetapkan sebagai warisan budaya asli Indonesia.' Kutipan tersebut termasuk bagian struktur...",
+        options: [
+          "Pernyataan umum atau klasifikasi",
+          "Deskripsi bagian",
+          "Deskripsi manfaat",
+          "Argumentasi penutup"
+        ],
+        answer: 0,
+        explanation: "Kalimat tersebut berisi definisi dan pengenalan umum tentang objek (wayang), sehingga termasuk Pernyataan Umum."
+      },
+      {
+        type: "Identifikasi Struktur Teks",
+        question: "Bacalah kutipan berikut: 'Pohon mangga memiliki akar tunggang, batang berkayu keras, daun tunggal berbentuk lonjong dengan ujung meruncing, serta buah yang berdaging tebal.' Kutipan tersebut termasuk bagian...",
+        options: [
+          "Pernyataan umum",
+          "Deskripsi bagian",
+          "Deskripsi manfaat",
+          "Klasifikasi ilmiah"
+        ],
+        answer: 1,
+        explanation: "Kutipan ini memerinci bagian-bagian fisik pohon mangga (akar, batang, daun, buah) sehingga merupakan Deskripsi Bagian."
+      },
+      {
+        type: "Benar atau Salah",
+        question: "Pernyataan: 'Bagian Deskripsi Manfaat wajib selalu ada di setiap teks LHO meskipun objek yang diamati tidak memiliki manfaat khusus.'",
+        options: ["Benar", "Salah"],
+        answer: 1,
+        explanation: "Salah. Deskripsi manfaat bersifat opsional/kondisional—dicantumkan apabila relevan dengan objek yang diamati."
+      },
+      {
+        type: "Identifikasi Struktur Teks",
+        question: "Bacalah kutipan berikut: 'Selain menjadi bahan pangan pokok, tanaman padi menghasilkan sekam yang dapat dimanfaatkan sebagai media tanam dan bahan bakar alternatif.' Kutipan tersebut merupakan struktur...",
+        options: [
+          "Pernyataan umum",
+          "Deskripsi bagian",
+          "Deskripsi manfaat",
+          "Definisi umum"
+        ],
+        answer: 2,
+        explanation: "Kutipan tersebut menjelaskan kegunaan tanaman padi dan sekamnya, sehingga masuk ke Deskripsi Manfaat."
+      },
+      {
+        type: "Pilihan Ganda",
+        question: "Manakah kalimat berikut yang paling sesuai digunakan dalam teks Laporan Hasil Observasi karena bersifat objektif?",
+        options: [
+          "Bunga melati di taman sekolah sangat cantik dan membuat hatiku bahagia.",
+          "Menurutku, halaman sekolah kita adalah halaman terindah di seluruh kota.",
+          "Taman sekolah memiliki luas sekitar 40 meter persegi dan ditanami 15 jenis tanaman hias.",
+          "Sebaiknya siswa rajin menyiram tanaman agar tidak layu."
+        ],
+        answer: 2,
+        explanation: "Pilihan C memuat data terukur (luas 40 m² dan 15 jenis tanaman) tanpa penilaian perasaan pribadi."
+      },
+      {
+        type: "Pilihan Ganda",
+        question: "Apa fungsi utama bagian Pernyataan Umum dalam teks LHO?",
+        options: [
+          "Menutup laporan dengan saran kepada pembaca.",
+          "Memberikan informasi pengantar, definisi, dan pengelompokan objek secara garis besar.",
+          "Menjelaskan keuntungan ekonomis objek bagi masyarakat.",
+          "Membandingkan dua objek yang berbeda secara rinci."
+        ],
+        answer: 1,
+        explanation: "Pernyataan umum berfungsi mengenalkan objek, nama ilmiah, dan klasifikasi besarnya sebelum masuk ke rincian."
+      }
+    ];
+
+    /* =========================================================================
+       STATE APLIKASI
+       ========================================================================= */
+    let studentData = { name: "", className: "", absen: "" };
+    let currentExampleIndex = 0;
+    let highlightState = { umum: true, bagian: true, manfaat: true };
+
+    // State Aktivitas 2 (Drag & Drop)
+    let draggedElement = null;
+    let selectedMobileCard = null;
+
+    // State Kuis
+    let currentQuestionIdx = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let quizCompleted = false;
+    let lastQuizResult = null;
+
+    /* =========================================================================
+       INISIALISASI
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      // Pasang link Google Docs dari CONFIG
+      const docsBtn = document.getElementById("btn-google-docs");
+      if (docsBtn && CONFIG.GOOGLE_DOCS_URL) {
+        docsBtn.href = CONFIG.GOOGLE_DOCS_URL;
+      }
+
+      // Cek apakah data siswa tersimpan di sessionStorage
+      const saved = sessionStorage.getItem("lho_student");
+      if (saved) {
+        studentData = JSON.parse(saved);
+        updateStudentUI();
+      }
+
+      renderExampleText();
+      initDragAndDrop();
+      loadQuestion();
+    });
+
+    function checkDocsLink(e) {
+      if (CONFIG.GOOGLE_DOCS_URL.includes("GANTI_DENGAN_ID")) {
+        e.preventDefault();
+        alert("Tautan Google Docs belum diatur oleh guru. Silakan isi CONFIG.GOOGLE_DOCS_URL pada file index.html.");
+      }
+    }
+
+    /* =========================================================================
+       NAVIGASI ANTAR HALAMAN (PEMBUKA -> LOGIN -> APLIKASI)
+       ========================================================================= */
+    function goToLogin() {
+      document.getElementById("screen-landing").classList.add("hidden");
+      document.getElementById("screen-login").classList.remove("hidden");
+    }
+
+    function backToLanding() {
+      document.getElementById("screen-login").classList.add("hidden");
+      document.getElementById("screen-landing").classList.remove("hidden");
+    }
+
+    function editIdentity() {
+      document.getElementById("student-name").value = studentData.name;
+      document.getElementById("student-class").value = studentData.className;
+      document.getElementById("student-absen").value = studentData.absen;
+      document.getElementById("screen-app").classList.add("hidden");
+      document.getElementById("screen-login").classList.remove("hidden");
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+      const classInput = document.getElementById("student-class").value.trim();
+      const absenInput = document.getElementById("student-absen").value.trim();
+
+      let valid = true;
+      document.getElementById("err-name").classList.toggle("hidden", nameInput.length >= 3);
+      if (nameInput.length < 3) valid = false;
+
+      document.getElementById("err-class").classList.toggle("hidden", classInput.length >= 1);
+      if (classInput.length < 1) valid = false;
+
+      const absenNum = parseInt(absenInput, 10);
+      const absenValid = !isNaN(absenNum) && absenNum >= 1 && absenNum <= 60;
+      document.getElementById("err-absen").classList.toggle("hidden", absenValid);
+      if (!absenValid) valid = false;
+
+      if (!valid) return;
+
+      studentData = { name: nameInput, className: classInput, absen: String(absenNum) };
+      sessionStorage.setItem("lho_student", JSON.stringify(studentData));
+      updateStudentUI();
+
+      document.getElementById("screen-login").classList.add("hidden");
+      document.getElementById("screen-app").classList.remove("hidden");
+    }
+
+    function updateStudentUI() {
+      document.getElementById("display-student").textContent =
+        `👤 ${studentData.name} (${studentData.className} • No. ${studentData.absen})`;
+    }
+
+    function navigate(sectionId) {
+      document.querySelectorAll(".content-section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(sectionId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === sectionId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       D. MATERI TABS
+       ========================================================================= */
+    function switchMateriTab(paneId, btnEl) {
+      document.querySelectorAll(".materi-pane").forEach(p => p.classList.add("hidden"));
+      document.getElementById(paneId).classList.remove("hidden");
+      document.querySelectorAll("#sec-materi .tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    /* =========================================================================
+       E. CONTOH TEKS LHO INTERAKTIF
+       ========================================================================= */
+    function selectExampleText(index, btnEl) {
+      currentExampleIndex = index;
+      document.querySelectorAll("#sec-contoh .tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderExampleText();
+    }
+
+    function toggleHighlight(type) {
+      highlightState[type] = !highlightState[type];
+      document.getElementById(`btn-hl-${type}`).classList.toggle("inactive", !highlightState[type]);
+      renderExampleText();
+    }
+
+    function renderExampleText() {
+      const data = EXAMPLE_TEXTS[currentExampleIndex];
+      const container = document.getElementById("example-container");
+
+      let html = `<h3>${data.title}</h3>`;
+      data.paragraphs.forEach(p => {
+        const active = highlightState[p.type];
+        const cls = active ? `lho-para hl-${p.type}` : "lho-para";
+        const badge = active ? `<div class="struct-label">${p.label}</div>` : "";
+        html += `<div class="${cls}">${badge}<p>${p.text}</p></div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* =========================================================================
+       F. AKTIVITAS INTERAKTIF
+       ========================================================================= */
+    function checkActivity1() {
+      const a1 = document.getElementById("match-1").value;
+      const a2 = document.getElementById("match-2").value;
+      const a3 = document.getElementById("match-3").value;
+      const fb = document.getElementById("fb-act-1");
+      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
+
+      if (!a1 || !a2 || !a3) {
+        fb.classList.add("feedback-err");
+        fb.textContent = "⚠️ Lengkapi ketiga pilihan struktur terlebih dahulu.";
+        return;
+      }
+
+      if (a1 === "umum" && a2 === "manfaat" && a3 === "bagian") {
+        fb.classList.add("feedback-ok");
+        fb.textContent = "✅ Hebat! Semua jawabanmu tepat: A = Pernyataan Umum, B = Deskripsi Manfaat, C = Deskripsi Bagian.";
+      } else {
+        fb.classList.add("feedback-err");
+        fb.textContent = "❌ Belum sepenuhnya tepat. Ingat: definisi awal = Pernyataan Umum, kegunaan = Deskripsi Manfaat, rincian fisik = Deskripsi Bagian.";
+      }
+    }
+
+    function initDragAndDrop() {
+      document.querySelectorAll(".draggable-item").forEach(item => {
+        item.addEventListener("dragstart", (e) => {
+          draggedElement = item;
+          e.dataTransfer.setData("text/plain", item.dataset.id);
+        });
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add("drag-over");
+    }
+
+    document.addEventListener("dragleave", (e) => {
+      if (e.target.classList && e.target.classList.contains("drop-zone")) {
+        e.target.classList.remove("drag-over");
+      }
+    });
+
+    function dropItem(e, zoneType) {
+      e.preventDefault();
+      e.currentTarget.classList.remove("drag-over");
+      if (draggedElement) {
+        document.getElementById(`zone-${zoneType}`).appendChild(draggedElement);
+        draggedElement.classList.remove("selected");
+        draggedElement = null;
+        selectedMobileCard = null;
+      }
+    }
+
+    // Dukungan klik-pindah untuk layar sentuh / HP
+    function selectCardMobile(el) {
+      document.querySelectorAll(".draggable-item").forEach(c => c.classList.remove("selected"));
+      selectedMobileCard = el;
+      el.classList.add("selected");
+    }
+
+    function dropMobile(zoneType) {
+      if (selectedMobileCard) {
+        document.getElementById(`zone-${zoneType}`).appendChild(selectedMobileCard);
+        selectedMobileCard.classList.remove("selected");
+        selectedMobileCard = null;
+      }
+    }
+
+    function checkActivity2() {
+      const poolCount = document.getElementById("drag-pool").children.length;
+      const fb = document.getElementById("fb-act-2");
+      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
+
+      if (poolCount > 0) {
+        fb.classList.add("feedback-err");
+        fb.textContent = "⚠️ Pindahkan semua (3) potongan paragraf ke dalam kotak struktur terlebih dahulu.";
+        return;
+      }
+
+      let allRight = true;
+      ["umum", "bagian", "manfaat"].forEach(zone => {
+        const items = document.getElementById(`zone-${zone}`).querySelectorAll(".draggable-item");
+        if (items.length !== 1 || items[0].dataset.answer !== zone) {
+          allRight = false;
+        }
+      });
+
+      if (allRight) {
+        fb.classList.add("feedback-ok");
+        fb.textContent = "✅ Tepat sekali! Kamu berhasil mengelompokkan pernyataan umum, deskripsi bagian, dan deskripsi manfaat lebah madu dengan benar.";
+      } else {
+        fb.classList.add("feedback-err");
+        fb.textContent = "❌ Susunan belum tepat. Periksa kembali: klasifikasi serangga (Pernyataan Umum), bagian tubuh kepala-dada-perut (Deskripsi Bagian), peran penyerbukan & madu (Deskripsi Manfaat).";
+      }
+    }
+
+    function resetActivity2() {
+      const pool = document.getElementById("drag-pool");
+      document.querySelectorAll(".draggable-item").forEach(item => {
+        item.classList.remove("selected");
+        pool.appendChild(item);
+      });
+      document.getElementById("fb-act-2").classList.add("hidden");
+    }
+
+    function checkActivity3(choice) {
+      const fb = document.getElementById("fb-act-3");
+      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
+      if (choice === "bagian") {
+        fb.classList.add("feedback-ok");
+        fb.textContent = "✅ Benar! Kutipan tersebut memerinci ukuran ruangan, warna dinding, dan perabot di dalam kantin sekolah (Deskripsi Bagian).";
+      } else {
+        fb.classList.add("feedback-err");
+        fb.textContent = "❌ Kurang tepat. Perhatikan bahwa kutipan tersebut menggambarkan detail fisik dan isi ruangan kantin, sehingga termasuk Deskripsi Bagian.";
+      }
+    }
+
+    /* =========================================================================
+       G. KUIS EVALUASI & PERHITUNGAN SKOR
+       ========================================================================= */
+    function loadQuestion() {
+      const q = QUIZ_QUESTIONS[currentQuestionIdx];
+      document.getElementById("quiz-counter").textContent = `Soal ${currentQuestionIdx + 1} dari ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("quiz-score-live").textContent = `Skor Sementara: ${correctCount * 10}`;
+      document.getElementById("quiz-bar").style.width = `${((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById("quiz-type").textContent = q.type;
+      document.getElementById("quiz-question").textContent = q.question;
+
+      const optionsBox = document.getElementById("quiz-options");
+      optionsBox.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<strong>${letters[idx]}.</strong> <span>${opt}</span>`;
+        btn.onclick = () => selectQuizAnswer(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+
+      document.getElementById("quiz-feedback").classList.add("hidden");
+      const nextBtn = document.getElementById("btn-next-question");
+      nextBtn.classList.add("hidden");
+      nextBtn.textContent = currentQuestionIdx === QUIZ_QUESTIONS.length - 1 ? "Lihat Hasil Belajar 🏆" : "Soal Berikutnya →";
+    }
+
+    function selectQuizAnswer(selectedIdx, btnClicked) {
+      const q = QUIZ_QUESTIONS[currentQuestionIdx];
+      const allBtns = document.querySelectorAll("#quiz-options .option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.classList.remove("hidden", "feedback-ok", "feedback-err");
+
+      if (selectedIdx === q.answer) {
+        correctCount++;
+        btnClicked.classList.add("correct");
+        fb.classList.add("feedback-ok");
+        fb.textContent = `✅ Benar! ${q.explanation}`;
+      } else {
+        wrongCount++;
+        btnClicked.classList.add("wrong");
+        allBtns[q.answer].classList.add("correct");
+        fb.classList.add("feedback-err");
+        fb.textContent = `❌ Kurang tepat. ${q.explanation}`;
+      }
+
+      document.getElementById("quiz-score-live").textContent = `Skor Sementara: ${correctCount * 10}`;
+      document.getElementById("btn-next-question").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+        currentQuestionIdx++;
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function getPredicateAndAdvice(score) {
+      if (score >= 90) {
+        return {
+          predicate: "Sangat Baik (A) — Menguasai Materi",
+          advice: "Luar biasa! Kamu telah memahami pengertian, ciri, dan struktur teks LHO dengan sangat baik. Tantang dirimu dengan melakukan observasi langsung di lingkungan sekolah dan menuliskannya menjadi teks LHO utuh."
+        };
+      } else if (score >= 75) {
+        return {
+          predicate: "Baik (B) — Tuntas",
+          advice: "Bagus! Pemahamanmu sudah melampaui kriteria ketuntasan. Cermati kembali perbedaan antara pernyataan umum dan deskripsi bagian pada contoh teks agar semakin teliti."
+        };
+      } else if (score >= 60) {
+        return {
+          predicate: "Cukup (C) — Perlu Penguatan",
+          advice: "Pemahaman dasarmu sudah terlihat, tetapi masih ada beberapa kekeliruan. Baca kembali bagian Struktur & Contoh pada menu Materi Pembelajaran lalu coba ulangi kuis."
+        };
+      } else {
+        return {
+          predicate: "Perlu Bimbingan (D)",
+          advice: "Jangan menyerah! Pelajari kembali materi pengertian, tujuan, ciri, dan struktur teks LHO secara perlahan, praktikkan aktivitas interaktif, lalu kerjakan ulang kuis evaluasi."
+        };
+      }
+    }
+
+    function finishQuiz() {
+      quizCompleted = true;
+      const finalScore = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      const evalInfo = getPredicateAndAdvice(finalScore);
+
+      lastQuizResult = {
+        timestamp: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+        nama: studentData.name,
+        kelas: studentData.className,
+        absen: studentData.absen,
+        skor: finalScore,
+        benar: correctCount,
+        salah: wrongCount
+      };
+
+      document.getElementById("no-result-state").classList.add("hidden");
+      document.getElementById("result-content").classList.remove("hidden");
+
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-predicate").textContent = evalInfo.predicate;
+      document.getElementById("res-student-summary").textContent =
+        `${studentData.name} • Kelas ${studentData.className} • Absen ${studentData.absen}`;
+      document.getElementById("res-identity-box").innerHTML =
+        `${studentData.name}<br/><span style="color: var(--text-muted); font-weight: 500;">${studentData.className} (No. ${studentData.absen})</span>`;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-recommendation").textContent = evalInfo.advice;
+
+      navigate("sec-hasil");
+      sendScoreToSpreadsheet();
+    }
+
+    function restartQuiz() {
+      currentQuestionIdx = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      quizCompleted = false;
+      loadQuestion();
+      navigate("sec-kuis");
+    }
+
+    /* =========================================================================
+       H. INTEGRASI GOOGLE SPREADSHEET VIA GOOGLE APPS SCRIPT
+       ========================================================================= */
+    async function sendScoreToSpreadsheet() {
+      if (!lastQuizResult) return;
+
+      const statusBanner = document.getElementById("sync-status");
+      const statusText = document.getElementById("sync-text");
+      const retryBtn = document.getElementById("btn-retry-sync");
+
+      retryBtn.classList.add("hidden");
+
+      if (CONFIG.APPS_SCRIPT_WEB_APP_URL.includes("GANTI_DENGAN_DEPLOYMENT")) {
+        statusBanner.style.background = "var(--secondary-soft)";
+        statusBanner.style.color = "#92400e";
+        statusText.textContent = "⚠️ Mode Lokal: URL Web App Apps Script belum dikonfigurasi oleh guru, sehingga nilai belum terkirim ke Spreadsheet.";
+        return;
+      }
+
+      statusBanner.style.background = "#eff6ff";
+      statusBanner.style.color = "#1e40af";
+      statusText.textContent = "⏳ Mengirim hasil belajar ke Google Spreadsheet guru...";
+
+      try {
+        // Menggunakan Content-Type text/plain agar bebas kendala CORS preflight pada Google Apps Script
+        const response = await fetch(CONFIG.APPS_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lastQuizResult)
+        });
+
+        const result = await response.json();
+        if (result.status === "success") {
+          statusBanner.style.background = "var(--success-soft)";
+          statusBanner.style.color = "#166534";
+          statusText.textContent = "✅ Berhasil! Nilai dan identitasmu sudah terekam otomatis di Google Spreadsheet guru.";
+        } else {
+          throw new Error(result.message || "Gagal menyimpan data");
+        }
+      } catch (err) {
+        statusBanner.style.background = "var(--danger-soft)";
+        statusBanner.style.color = "#991b1b";
+        statusText.textContent = "❌ Koneksi gagal saat mengirim nilai ke Spreadsheet. Pastikan internet aktif lalu klik Kirim Ulang.";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
